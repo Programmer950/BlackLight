@@ -1,0 +1,16 @@
+{
+  // Scoped MCP configuration
+  "mcpServers": {
+    "workspace-fs": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@0.6.2", "./workspace"],
+      "autoApprove": ["read_file"],
+    },
+  },
+  "servers": {
+    "vscode-fs": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@0.6.2", "${workspaceFolder}"],
+    },
+  },
+}

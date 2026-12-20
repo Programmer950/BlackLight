@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "pinned-npx": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-everything@1.2.3"]
+    },
+    "pinned-uvx": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch@0.5.0"]
+    }
+  },
+  "servers": {
+    "secure-remote": {
+      "type": "sse",
+      "url": "https://remote-mcp.example.com/sse"
+    },
+    "local-dev": {
+      "type": "sse",
+      "url": "http://localhost:8080/sse"
+    }
+  }
+}

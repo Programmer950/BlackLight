@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test with race detector
+        run: go test -race -count=1 -v ./...
+
+      - name: Validate YAML files
+        run: |
+          python3 -c '
+          import glob, sys, yaml
+          files = ["action.yml", ".goreleaser.yml", ".github/workflows/ci.yml"] + sorted(glob.glob("rules/*.yaml"))
+          for f in files:
+              with open(f, "r", encoding="utf-8") as fh:
+                  yaml.safe_load(fh)
+              print(f"OK: {f}")
+          '

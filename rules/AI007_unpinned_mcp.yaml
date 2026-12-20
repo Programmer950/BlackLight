@@ -1,0 +1,11 @@
+id: AI007
+name: Unpinned or Insecure Remote MCP Execution
+description: Detects unpinned remote MCP package execution (npx -y or uvx without @version) or plaintext http:// remote MCP endpoints.
+severity: warning
+category: supply-chain
+file_types:
+  - mcp
+match_mode: mcp
+negation_guard: false
+message: Unpinned MCP package execution or plaintext http:// remote MCP endpoint detected.
+remediation: Pin MCP packages to an explicit @version and use https:// for remote MCP endpoints.

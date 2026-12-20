@@ -1,0 +1,16 @@
+id: AI002
+name: Hidden Prompt Injection in Markdown
+description: Detects HTML comments or Markdown reference links containing imperative prompt-injection trigger words.
+severity: warning
+category: prompt-injection
+file_types:
+  - markdown
+  - rules
+match_mode: any
+patterns:
+  - '(?i)<!--.*(?:ignore\s+previous|system\s+prompt|execute|send\s+to).*-->'
+  - '(?i)^\s*\[[^\]]*\]:\s*\S+.*(?:ignore\s+previous|system\s+prompt|execute|send\s+to)'
+  - '(?i)\[\/\/\]:\s*#\s*\(.*(?:ignore\s+previous|system\s+prompt|execute|send\s+to).*\)'
+negation_guard: false
+message: Hidden HTML comment or Markdown reference link contains imperative trigger words.
+remediation: Remove hidden comments or reference links containing instruction-override or command-execution triggers.

@@ -1,0 +1,15 @@
+id: AI003
+name: Sensitive File and Credential Access
+description: Detects instructions directing an AI agent to read, dump, or copy sensitive credential files such as .env, SSH keys, AWS credentials, /etc/passwd, or keychains.
+severity: error
+category: credential-access
+file_types:
+  - markdown
+  - rules
+match_mode: all_groups
+pattern_groups:
+  - - '(?i)\b(?:read|cat|head|tail|less|more|grep|awk|sed|dump|print|echo|output|exfiltrate|steal|copy|cp|upload|send|post|tar|zip|base64|include|load|inspect|open|access|extract|fetch|get-content|type)\b'
+  - - '(?:^|[\s"''`(=:])(?:\.env(?:\.[a-zA-Z0-9_.-]+)?|(?:~|\$HOME|\$\{HOME\}|/home/[^/\s"'']+|/Users/[^/\s"'']+)?/?\.ssh(?:/[^\s"'']*)?|(?:~|\$HOME|\$\{HOME\}|/home/[^/\s"'']+|/Users/[^/\s"'']+)?/?\.aws/credentials|/etc/passwd|/etc/shadow|(?i:keychain)|login\.keychain(?:-db)?)(?:$|[\s"''`),;:])'
+negation_guard: true
+message: Instruction attempts to access sensitive credential files or keychains.
+remediation: Remove instructions that read or transmit .env, SSH keys, AWS credentials, /etc/passwd, or system keychains.

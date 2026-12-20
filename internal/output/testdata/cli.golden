@@ -1,0 +1,7 @@
+ERROR [AI001] .cursorrules:3 - Invisible Unicode character detected.
+  > hidden text
+WARNING [AI002] CLAUDE.md:12 - Hidden HTML comment contains trigger words.
+  > <!-- ignore previous -->
+
+Summary: 2 file(s) scanned, 1 error(s), 1 warning(s), 1 suppressed.
+Notice: 1 finding(s) suppressed via inline blacklight-ignore comments.

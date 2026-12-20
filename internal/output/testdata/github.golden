@@ -1,0 +1,11 @@
+::error file=.cursorrules,line=3::[AI001] Invisible Unicode character detected.
+::warning file=CLAUDE.md,line=12::[AI002] Hidden HTML comment contains trigger words.
+
+| Metric | Count |
+| --- | ---: |
+| Files scanned | 2 |
+| Errors | 1 |
+| Warnings | 1 |
+| Suppressed | 1 |
+
+::notice::1 finding(s) suppressed via inline blacklight-ignore comments.

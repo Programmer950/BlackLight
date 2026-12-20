@@ -1,0 +1,27 @@
+# Binaries
+/blacklight
+/blacklight.exe
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test and coverage artifacts
+*.test
+*.out
+coverage.html
+
+# GoReleaser build output
+/dist/
+
+# Go workspace file
+go.work
+go.work.sum
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+*~

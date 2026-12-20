@@ -1,0 +1,41 @@
+{
+  "scanned_files": [
+    ".cursorrules",
+    "CLAUDE.md"
+  ],
+  "findings": [
+    {
+      "rule_id": "AI001",
+      "rule_name": "Invisible Unicode Smuggling",
+      "severity": "error",
+      "file": ".cursorrules",
+      "line": 3,
+      "message": "Invisible Unicode character detected.",
+      "snippet": "hidden text",
+      "suppressed": false
+    },
+    {
+      "rule_id": "AI002",
+      "rule_name": "Hidden Prompt Injection in Markdown",
+      "severity": "warning",
+      "file": "CLAUDE.md",
+      "line": 12,
+      "message": "Hidden HTML comment contains trigger words.",
+      "snippet": "\u003c!-- ignore previous --\u003e",
+      "suppressed": false
+    }
+  ],
+  "suppressed_findings": [
+    {
+      "rule_id": "AI003",
+      "rule_name": "Sensitive File and Credential Access",
+      "severity": "error",
+      "file": "CLAUDE.md",
+      "line": 20,
+      "message": "Instruction attempts to access sensitive credential files.",
+      "suppressed": true,
+      "suppression_reason": "inline blacklight-ignore"
+    }
+  ],
+  "suppressed_count": 1
+}

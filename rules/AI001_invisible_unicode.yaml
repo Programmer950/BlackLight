@@ -1,0 +1,17 @@
+id: AI001
+name: Invisible Unicode Smuggling
+description: Detects zero-width characters, bidirectional overrides, Unicode tag characters, and variation selectors used to smuggle hidden instructions.
+severity: error
+category: prompt-injection
+file_types:
+  - "*"
+match_mode: any
+patterns:
+  - '[\x{200B}-\x{200D}]'
+  - '[\x{202A}-\x{202E}]'
+  - '[\x{E0001}-\x{E007F}]'
+  - '[\x{FE00}-\x{FE0F}\x{E0100}-\x{E01EF}]'
+  - '\x{FEFF}'
+negation_guard: false
+message: Invisible Unicode character detected (potential hidden instruction smuggling).
+remediation: Remove zero-width, bidi override, tag block, and variation selector characters from configuration files.

@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "unpinned-npx": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-everything"]
+    },
+    "unpinned-uvx": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"]
+    }
+  },
+  "servers": {
+    "insecure-remote": {
+      "type": "sse",
+      "url": "http://remote-mcp.example.com/sse"
+    }
+  }
+}

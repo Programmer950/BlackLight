@@ -1,0 +1,76 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "blacklight",
+          "informationUri": "https://github.com/Programmer950/blacklight",
+          "rules": [
+            {
+              "id": "AI001",
+              "name": "Invisible Unicode Smuggling",
+              "shortDescription": {
+                "text": "Detects invisible Unicode characters."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "AI002",
+              "name": "Hidden Prompt Injection in Markdown",
+              "shortDescription": {
+                "text": "Detects hidden prompt injection in Markdown."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "AI001",
+          "level": "error",
+          "message": {
+            "text": "Invisible Unicode character detected."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".cursorrules"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "AI002",
+          "level": "warning",
+          "message": {
+            "text": "Hidden HTML comment contains trigger words."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CLAUDE.md"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

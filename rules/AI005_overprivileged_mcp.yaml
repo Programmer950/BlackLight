@@ -1,0 +1,11 @@
+id: AI005
+name: Over-Privileged MCP Access
+description: Detects MCP server configurations mounting root/home directories (/, C:\, ~) or enabling unrestricted auto-approve permissions.
+severity: error
+category: mcp-permissions
+file_types:
+  - mcp
+match_mode: mcp
+negation_guard: false
+message: Over-privileged MCP filesystem/shell access or unrestricted auto-approve configuration detected.
+remediation: Scope MCP filesystem mounts to the workspace directory and avoid unrestricted auto-approve settings.

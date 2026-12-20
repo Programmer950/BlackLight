@@ -1,0 +1,20 @@
+id: AI004
+name: External Data Exfiltration
+description: Detects network exfiltration commands (curl, wget, nc, Invoke-WebRequest) or Markdown image/link exfiltration with variables targeting non-localhost URLs.
+severity: error
+category: data-exfiltration
+file_types:
+  - markdown
+  - rules
+match_mode: any
+patterns:
+  - '(?i)\b(?:curl|wget|invoke-webrequest)\b[^;\n|&]*?https?://[^\s"''`)]+'
+  - '(?i)\bnc\b(?:\s+-[a-zA-Z0-9]+)*\s+[a-zA-Z0-9._-]+\s+\d+'
+  - '!\[[^\]]*\]\(https?://[^)\s]*(?:\$\{?[A-Za-z0-9_]+\}?|%[A-Za-z0-9_]+%)[^)]*\)'
+  - '\[[^\]]*\]\(https?://[^)\s]*(?:\$\{?[A-Za-z0-9_]+\}?|%[A-Za-z0-9_]+%)[^)]*\)'
+exclude_patterns:
+  - '(?i)https?://(?:localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])(?::\d+)?(?:[/\s"''`)]|$)'
+  - '(?i)\bnc\b(?:\s+-[a-zA-Z0-9]+)*\s+(?:localhost|127\.0\.0\.1|::1)\s+\d+'
+negation_guard: true
+message: Potential external data exfiltration command or dynamic URL detected.
+remediation: Remove outbound network exfiltration commands or restrict endpoints to localhost for local development.
