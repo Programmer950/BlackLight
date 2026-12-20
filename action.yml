@@ -1,4 +1,4 @@
-name: 'blacklight'
+name: 'blacklight-ci'
 description: 'Static security scanner for AI agent configuration files (prompt injections, secret leaks, and dangerous MCP permissions).'
 branding:
   icon: 'shield'
